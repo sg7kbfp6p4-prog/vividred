@@ -258,3 +258,97 @@ footer {
 
 </body>
 </html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://ymcvyqhwppyyuwzvlvju.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_5yrJDdyDODrxSyjnQIfrGA_jqD8EtZH";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
+<section id="diary-login" style="max-width:600px;margin:60px auto;padding:20px;border-top:1px solid #46554C;">
+  <h2>PRIVATE ARCHIVE</h2>
+  <p>管理者ログイン</p>
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">LOGIN</button>
+  <p id="login-message"></p>
+  <div id="diary-editor" hidden>
+    <h3>NEW ENTRY</h3>
+    <input id="diary-title" placeholder="Title">
+    <textarea id="diary-content" placeholder="Write here..."></textarea>
+    <button onclick="postDiary()">SAVE ENTRY</button>
+    <button onclick="logout()">LOGOUT</button>
+  </div>
+</section>
+<section id="public-diary" style="max-width:600px;margin:60px auto;">
+  <h2>ARCHIVE</h2>
+  <div id="diary-list"></div>
+</section>
+<script>
+async function login() {
+  const { error } = await db.auth.signInWithPassword({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+  });
+  document.getElementById("login-message").textContent =
+    error ? "Login failed." : "Welcome back.";
+  if (!error) checkLogin();
+}
+async function logout() {
+  await db.auth.signOut();
+  checkLogin();
+}
+async function checkLogin() {
+  const { data } = await db.auth.getSession();
+  document.getElementById("diary-editor").hidden = !data.session;
+}
+async function postDiary() {
+  const { data } = await db.auth.getUser();
+  if (!data.user) return;
+  const title = document.getElementById("diary-title").value;
+  const content = document.getElementById("diary-content").value;
+  const { error } = await db.from("diary").insert({
+    title,
+    content,
+    user_id: data.user.id
+  });
+  if (error) {
+    alert("保存できませんでした。");
+  } else {
+    document.getElementById("diary-title").value = "";
+    document.getElementById("diary-content").value = "";
+    loadDiary();
+  }
+}
+async function loadDiary() {
+  const { data, error } = await db
+    .from("diary")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) return;
+  document.getElementById("diary-list").innerHTML =
+    data.map(entry => `
+      <article style="border-bottom:1px solid #46554C;padding:20px 0;">
+        <h3>${escapeHTML(entry.title)}</h3>
+        <p>${escapeHTML(entry.content).replace(/\n/g, "<br>")}</p>
+      </article>
+    `).join("");
+}
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+checkLogin();
+loadDiary();
+</script>
+</body>
+</html>
