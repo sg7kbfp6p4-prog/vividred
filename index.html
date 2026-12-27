@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIVID RED — ヴィヴィッドレッドの標的にて</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIVID RED</title>
 
 <style>
 * {
@@ -12,252 +12,156 @@
 
 body {
   margin: 0;
-  background: #26332e;
-  color: #c5cbc7;
-  font-family: "Yu Mincho", "Hiragino Mincho ProN",
-               "Noto Serif JP", serif;
-  line-height: 2.3;
-  letter-spacing: 0.07em;
-}
-
-header {
-  padding: 75px 20px 55px;
-  text-align: center;
-  border-bottom: 1px solid #46554c;
-}
-
-.site-title {
-  color: #aab8ae;
-  font-family: Georgia, serif;
-  font-size: 34px;
-  letter-spacing: 0.25em;
-  font-weight: normal;
-}
-
-.subtitle {
-  margin-top: 12px;
-  font-size: 11px;
-  color: #89968e;
-  letter-spacing: 0.2em;
-}
-
-nav {
-  text-align: center;
-  padding: 18px 10px;
-  border-bottom: 1px solid #46554c;
-}
-
-nav a {
-  color: #aab8ae;
-  text-decoration: none;
-  font-size: 11px;
-  margin: 0 15px;
-  letter-spacing: 0.15em;
-}
-
-nav a:hover {
-  color: #e0e5e1;
+  padding: 40px 20px;
+  background: #26332E;
+  color: #C5CBC7;
+  font-family: "Georgia", "Yu Mincho", serif;
+  line-height: 1.9;
 }
 
 main {
   max-width: 720px;
-  margin: 65px auto;
-  padding: 0 25px;
+  margin: auto;
 }
 
-.date {
-  color: #89968e;
-  font-family: Georgia, serif;
-  font-size: 11px;
-  letter-spacing: 0.2em;
+header {
+  text-align: center;
+  padding: 55px 10px 35px;
+}
+
+h1 {
+  color: #AAB8AE;
+  font-size: 38px;
+  letter-spacing: 7px;
+  font-weight: normal;
+}
+
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #46554C;
+  margin: 35px 0;
 }
 
 h2 {
-  color: #b4c0b7;
-  font-size: 19px;
+  color: #AAB8AE;
+  font-size: 17px;
+  letter-spacing: 4px;
   font-weight: normal;
-  letter-spacing: 0.15em;
-  margin: 12px 0 35px;
 }
 
-article {
-  font-size: 13px;
-  line-height: 2.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.divider {
+input, textarea, button {
+  display: block;
   width: 100%;
-  height: 1px;
-  background: #46554c;
-  margin: 65px 0;
+  margin: 12px 0;
+  padding: 12px;
+  background: #202B26;
+  color: #C5CBC7;
+  border: 1px solid #46554C;
+  font: inherit;
 }
 
-.quote {
-  color: #aab8ae;
-  text-align: center;
-  font-size: 13px;
-  line-height: 2.8;
-  margin: 50px 0;
+textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+  letter-spacing: 3px;
+}
+
+button:hover {
+  background: #46554C;
+}
+
+.entry {
+  border-bottom: 1px solid #46554C;
+  padding: 20px 0;
+}
+
+.entry h3 {
+  color: #AAB8AE;
+  font-weight: normal;
+}
+
+.date {
+  font-size: 12px;
+  opacity: 0.7;
 }
 
 footer {
   text-align: center;
-  border-top: 1px solid #46554c;
-  padding: 35px 10px;
-  color: #89968e;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 55px 15px 40px;
-  }
-
-  .site-title {
-    font-size: 27px;
-  }
-
-  nav a {
-    margin: 0 8px;
-    font-size: 10px;
-  }
-
-  main {
-    margin: 45px auto;
-    padding: 0 22px;
-  }
-
-  article {
-    font-size: 12px;
-  }
+  margin-top: 70px;
+  font-size: 12px;
+  letter-spacing: 3px;
 }
 </style>
 </head>
 
 <body>
+<main>
 
 <header>
-  <div class="site-title">VIVID RED</div>
-  <div class="subtitle">ヴィヴィッドレッドの標的にて</div>
+  <h1>VIVID RED</h1>
+  <p class="subtitle">ヴィヴィッドレッドの標的にて</p>
 </header>
 
-<nav>
-  <a href="#top">TOP</a>
-  <a href="#story">STORY</a>
-  <a href="#notes">NOTES</a>
-  <a href="#about">ABOUT</a>
-</nav>
+<hr>
 
-<main id="top">
+<section id="diary-login">
+  <h2>PRIVATE ARCHIVE / LOGIN</h2>
 
-  <div class="date">ARCHIVE / 001</div>
-  <h2 id="story">世界は音で膨張していた。</h2>
+  <input
+    id="login-email"
+    type="email"
+    placeholder="EMAIL"
+    autocomplete="username"
+  >
 
-  <article>
-世界はすでに音で膨張していた。
-通りのざわめきも、雨の軌跡も、誰かの笑い声も、すべてが蠢く音楽だった。
+  <input
+    id="login-password"
+    type="password"
+    placeholder="PASSWORD"
+    autocomplete="current-password"
+  >
 
-一度死んだはずの自我が、音に寄生する。誰も聴いてはいない。それでも誰かは鍵盤に指を置き、敢えて音を刻む。
+  <button onclick="login()">LOGIN</button>
+  <p id="login-message"></p>
+</section>
 
-その行為の醜さに抗いながら、胸の奥底で微かに震えるものを貪るように聴く。
+<section id="diary-editor" hidden>
+  <hr>
+  <h2>WRITE ENTRY</h2>
 
-孤独な音楽家だけが正しいのか。
-音楽のために生きる者だけが称賛されるのか。
-生活の隙間で紡がれる音は、純粋な旋律よりも劣るのか。
+  <input id="diary-title" type="text" placeholder="TITLE">
 
-だが、真実は生活の息遣いの中にこそ宿る。
+  <textarea id="diary-content"
+    placeholder="WRITE HERE..."></textarea>
 
-失われた声、途絶えた旋律もまた音楽である。
-音楽とは人間そのものの表現であり、音は人生の結晶であり、存在の証明である。
+  <button onclick="postDiary()">SAVE ENTRY</button>
+  <button onclick="logout()">LOGOUT</button>
 
-未来は見えない。
-しかし一つだけ確かだ。
+  <p id="editor-message"></p>
+</section>
 
-「楽しかった」
+<hr>
 
-嗚呼、神は確かにそこにいた。
-嫌いな神も、そこにいた。
-  </article>
+<section id="public-diary">
+  <h2>ARCHIVE</h2>
+  <div id="archive-list">読み込み中...</div>
+</section>
 
-  <div class="divider"></div>
-
-  <div class="date">ARCHIVE / 002</div>
-  <h2 id="notes">泡と聲</h2>
-
-  <article>
-少年は言葉を吐き出す。吐くたびに泡となり、聲となる。
-
-少年は笑い、世界も笑う。
-しかしその笑いは彼自身のものではない。
-
-手に残る言葉だけが、彼のものだと信じている。
-
-少女Aが現れ、掌に小さな石のように少年の言葉を拾い上げた。
-
-「これを、音にする。」
-
-言葉はそこにあるのに、胸の奥で震える意味だけが薄れていく。
-
-泡は他者の光を吸収する。
-世界は音と光と欲望に溺れる。
-  </article>
-
-  <div class="quote">
-    From the very beginning,<br>
-    attune your senses.<br><br>
-    with your back to the water,<br>
-    sing what is real.
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="date">ARCHIVE / 003</div>
-  <h2>少女は光だ。</h2>
-
-  <article>
-其の少女は、光だ。
-徹底的に世界の律を体現する存在だ。
-
-自分の声を晒す鏡であり、
-同時に奪い去る人間でもある。
-
-この世界で、一番正しい光だ。
-果てしなく憎い程。
-
-衝動、律動、焦燥、喧騒、
-誰が拾ってくれる。
-
-言葉は言い足りない。
-憂いも解らないだろう。
-
-「なぜあなたは、そんなに容易く世界を持つのだろう」
-
-少女は答えない。
-ただ光で、律で、世界の音律を刻み続ける。
-
-少女は光だ。
-絶対的で、逃れられぬ光だ。
-
-思い出せなくなる前に、花を刻め。
-  </article>
-
-  <div class="divider"></div>
-
-  <div class="date">END OF PAGE</div>
+<footer>
+  VIVID RED
+</footer>
 
 </main>
 
-<footer id="about">
-  VIVID RED<br>
-  <br>
-  ALL TEXTS ARE FICTION.
-</footer>
-
-</body>
-</html>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -268,87 +172,117 @@ const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-</script>
-<section id="diary-login" style="max-width:600px;margin:60px auto;padding:20px;border-top:1px solid #46554C;">
-  <h2>PRIVATE ARCHIVE</h2>
-  <p>管理者ログイン</p>
-  <input id="email" type="email" placeholder="Email">
-  <input id="password" type="password" placeholder="Password">
-  <button onclick="login()">LOGIN</button>
-  <p id="login-message"></p>
-  <div id="diary-editor" hidden>
-    <h3>NEW ENTRY</h3>
-    <input id="diary-title" placeholder="Title">
-    <textarea id="diary-content" placeholder="Write here..."></textarea>
-    <button onclick="postDiary()">SAVE ENTRY</button>
-    <button onclick="logout()">LOGOUT</button>
-  </div>
-</section>
-<section id="public-diary" style="max-width:600px;margin:60px auto;">
-  <h2>ARCHIVE</h2>
-  <div id="diary-list"></div>
-</section>
-<script>
+
 async function login() {
+  const email = document.getElementById("login-email").value;
+  const password = document.getElementById("login-password").value;
+  const message = document.getElementById("login-message");
+
   const { error } = await db.auth.signInWithPassword({
-    email: document.getElementById("email").value,
-    password: document.getElementById("password").value
+    email,
+    password
   });
-  document.getElementById("login-message").textContent =
-    error ? "Login failed." : "Welcome back.";
-  if (!error) checkLogin();
+
+  if (error) {
+    message.textContent = "ログインできませんでした。";
+    return;
+  }
+
+  message.textContent = "ログインしました。";
+  await checkLogin();
 }
+
 async function logout() {
   await db.auth.signOut();
-  checkLogin();
+  await checkLogin();
 }
+
 async function checkLogin() {
   const { data } = await db.auth.getSession();
-  document.getElementById("diary-editor").hidden = !data.session;
+  const loggedIn = !!data.session;
+
+  document.getElementById("diary-editor").hidden = !loggedIn;
+  document.getElementById("diary-login").hidden = loggedIn;
 }
+
 async function postDiary() {
   const { data } = await db.auth.getUser();
+
   if (!data.user) return;
-  const title = document.getElementById("diary-title").value;
-  const content = document.getElementById("diary-content").value;
+
+  const title = document.getElementById("diary-title").value.trim();
+  const content = document.getElementById("diary-content").value.trim();
+  const message = document.getElementById("editor-message");
+
+  if (!title || !content) {
+    message.textContent = "TITLEと本文を入力してください。";
+    return;
+  }
+
   const { error } = await db.from("diary").insert({
     title,
     content,
     user_id: data.user.id
   });
+
   if (error) {
-    alert("保存できませんでした。");
-  } else {
-    document.getElementById("diary-title").value = "";
-    document.getElementById("diary-content").value = "";
-    loadDiary();
+    message.textContent = "保存できませんでした。";
+    return;
   }
+
+  document.getElementById("diary-title").value = "";
+  document.getElementById("diary-content").value = "";
+
+  message.textContent = "保存しました。";
+  await loadDiary();
 }
+
 async function loadDiary() {
+  const archive = document.getElementById("archive-list");
+
   const { data, error } = await db
     .from("diary")
-    .select("*")
+    .select("title, content, created_at")
     .order("created_at", { ascending: false });
-  if (error) return;
-  document.getElementById("diary-list").innerHTML =
-    data.map(entry => `
-      <article style="border-bottom:1px solid #46554C;padding:20px 0;">
-        <h3>${escapeHTML(entry.title)}</h3>
-        <p>${escapeHTML(entry.content).replace(/\n/g, "<br>")}</p>
-      </article>
-    `).join("");
+
+  if (error) {
+    archive.textContent = "記事を読み込めませんでした。";
+    return;
+  }
+
+  archive.innerHTML = "";
+
+  data.forEach(entry => {
+    const article = document.createElement("article");
+    article.className = "entry";
+
+    const heading = document.createElement("h3");
+    heading.textContent = entry.title;
+
+    const date = document.createElement("p");
+    date.className = "date";
+    date.textContent = new Date(entry.created_at).toLocaleDateString("ja-JP");
+
+    const content = document.createElement("p");
+    content.style.whiteSpace = "pre-wrap";
+    content.textContent = entry.content;
+
+    article.append(heading, date, content);
+    archive.appendChild(article);
+  });
+
+  if (data.length === 0) {
+    archive.textContent = "まだ記事はありません。";
+  }
 }
-function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+
+async function initialize() {
+  await checkLogin();
+  await loadDiary();
 }
-checkLogin();
-loadDiary();
+
+initialize();
 </script>
+
 </body>
 </html>
