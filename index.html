@@ -3,396 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIVID RED</title>
+<title>VIVID RED — ヴィヴィッドレッドの標的にて</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --bg: #26332e;
+  --text: #c5cbc7;
+  --title: #aab8ae;
+  --line: #46554c;
+  --red: #874b4b;
 }
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 35px 20px;
-  background: #26332E;
-  color: #C5CBC7;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Yu Mincho", "Hiragino Mincho ProN",
                "Noto Serif JP", serif;
-  line-height: 1.9;
-}
-
-main {
-  max-width: 720px;
-  margin: auto;
+  font-weight: 400;
 }
 
 header {
+  padding: 90px 24px 65px;
   text-align: center;
-  margin: 65px 0 55px;
 }
 
 h1 {
-  color: #AAB8AE;
-  font-size: 42px;
-  letter-spacing: 8px;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 9vw, 76px);
   font-weight: normal;
+  letter-spacing: .22em;
+  color: var(--title);
 }
 
 .subtitle {
-  letter-spacing: 4px;
-  font-size: 13px;
+  margin-top: 22px;
+  font-size: 12px;
+  letter-spacing: .35em;
 }
 
-hr {
-  border: 0;
-  border-top: 1px solid #46554C;
-  margin: 35px 0;
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: .2em;
 }
 
-h2 {
-  color: #AAB8AE;
+nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a:hover { color: var(--red); }
+
+section {
+  max-width: 950px;
+  margin: 100px auto;
+  padding: 0 25px;
+}
+
+.section-label {
+  color: var(--red);
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: .3em;
+}
+
+.section-title {
+  color: var(--title);
+  font-size: 25px;
+  font-weight: normal;
+  letter-spacing: .25em;
+  margin: 18px 0 45px;
+}
+
+.work {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: pre-wrap;
+  height: 75vh;
+  min-height: 500px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 35px 25px;
+  margin: 0 auto;
+  line-height: 2.5;
+  letter-spacing: .13em;
+  font-size: 15px;
+  scrollbar-color: var(--line) transparent;
+}
+
+.work-content {
+  display: inline;
+}
+
+.work-title {
+  color: var(--title);
+  font-size: 23px;
+  letter-spacing: .3em;
+  margin-left: 35px;
+}
+
+.divider {
+  width: 45px;
+  height: 1px;
+  background: var(--red);
+  margin: 70px auto;
+}
+
+.archive-entry {
+  border-top: 1px solid var(--line);
+  padding: 25px 5px;
+}
+
+.archive-entry h3 {
   font-size: 17px;
   font-weight: normal;
-  letter-spacing: 3px;
+  color: var(--title);
+}
+
+.archive-entry p {
+  line-height: 2;
+  white-space: pre-wrap;
+}
+
+.date {
+  font-family: Georgia, serif;
+  color: #89968d;
+  font-size: 11px;
 }
 
 input, textarea {
+  display: block;
   width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  background: #1E2924;
-  color: #C5CBC7;
-  border: 1px solid #46554C;
+  margin: 12px 0;
+  padding: 13px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
   font-family: inherit;
 }
 
 textarea {
-  min-height: 180px;
+  min-height: 160px;
   resize: vertical;
 }
 
 button {
-  background: #46554C;
-  color: #E0E5E1;
-  border: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
   padding: 10px 22px;
-  margin: 8px 5px 8px 0;
   font-family: inherit;
   cursor: pointer;
+  margin: 5px;
 }
 
 button:hover {
-  background: #607166;
+  border-color: var(--red);
+  color: var(--title);
 }
 
-.entry {
-  border-bottom: 1px solid #46554C;
-  padding: 20px 0;
+#admin, #login {
+  max-width: 600px;
 }
 
-.entry h3 {
-  color: #AAB8AE;
-  font-weight: normal;
-}
-
-.date {
+#status {
   font-size: 12px;
-  color: #87958C;
-}
-
-.content {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-#diary-editor, #logout-button {
-  display: none;
-}
-
-#message {
-  font-size: 13px;
-  color: #AAB8AE;
+  color: var(--title);
+  line-height: 2;
 }
 
 footer {
-  margin-top: 80px;
   text-align: center;
-  font-size: 12px;
-  color: #87958C;
+  padding: 70px 20px;
+  border-top: 1px solid var(--line);
+  color: #89968d;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+@media(max-width:600px) {
+  header { padding-top: 70px; }
+  nav { gap: 18px; }
+  section { margin: 75px auto; }
+  .work { height: 70vh; }
 }
 </style>
 </head>
 
 <body>
-<main>
 
 <header>
   <h1>VIVID RED</h1>
   <div class="subtitle">ヴィヴィッドレッドの標的にて</div>
 </header>
 
-<hr>
+<nav>
+  <a href="#works">WORKS</a>
+  <a href="#archive">ARCHIVE</a>
+  <a href="#about">ABOUT</a>
+</nav>
 
-<section>
-  <h2>ARCHIVE</h2>
-  <div id="archive-list">読み込み中...</div>
-</section>
+<section id="works">
+  <div class="section-label">01 / WORKS</div>
+  <h2 class="section-title">作品</h2>
 
-<hr>
+  <div class="work">
+    <span class="work-title">劣等</span>
+    <div class="work-content">
 
-<section>
-  <h2>管理者ログイン</h2>
-
-  <div id="login-area">
-    <input
-      type="email"
-      id="email"
-      placeholder="メールアドレス"
-      autocomplete="email"
-    >
-    <button onclick="login()">ログインリンクを送る</button>
-  </div>
-
-  <p id="message" aria-live="polite"></p>
-
-  <button id="logout-button" onclick="logout()">
-    ログアウト
-  </button>
-</section>
-
-<section id="diary-editor">
-  <hr>
-  <h2>DIARY</h2>
-
-  <input id="title" placeholder="タイトル">
-  <textarea id="content" placeholder="本文"></textarea>
-
-  <button onclick="postDiary()">投稿する</button>
-  <button onclick="cancelEdit()">編集を取り消す</button>
-</section>
-
-<footer>
-  VIVID RED
-</footer>
-
-</main>
-
-<script>
-const SUPABASE_URL = "https://ymcvyqhwppyyuwzvlvju.supabase.co";
-const SUPABASE_KEY = "sb_publishable_5yrJDdyDODrxSyjnQIfrGA_jqD8EtZH";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-let currentUser = null;
-let editingId = null;
-
-const message = document.getElementById("message");
-
-async function login() {
-  const email = document.getElementById("email").value.trim();
-
-  if (!email) {
-    message.textContent = "メールアドレスを入力してください。";
-    return;
-  }
-
-  message.textContent = "ログインリンクを送信しています...";
-
-  const { error } = await db.auth.signInWithOtp({
-    email: email,
-    options: {
-      emailRedirectTo: location.origin + location.pathname
-    }
-  });
-
-  if (error) {
-    message.textContent = "送信エラー：" + error.message;
-    return;
-  }
-
-  message.textContent =
-    "ログインリンクを送信しました。メールを確認してください。";
-}
-
-async function logout() {
-  await db.auth.signOut();
-  currentUser = null;
-  editingId = null;
-  updateLoginView();
-  message.textContent = "ログアウトしました。";
-}
-
-function updateLoginView() {
-  document.getElementById("login-area").style.display =
-    currentUser ? "none" : "block";
-
-  document.getElementById("logout-button").style.display =
-    currentUser ? "inline-block" : "none";
-
-  document.getElementById("diary-editor").style.display =
-    currentUser ? "block" : "none";
-}
-
-async function checkLogin() {
-  const { data } = await db.auth.getSession();
-
-  currentUser = data.session
-    ? data.session.user
-    : null;
-
-  updateLoginView();
-}
-
-async function postDiary() {
-  if (!currentUser) return;
-
-  const title = document.getElementById("title").value.trim();
-  const content = document.getElementById("content").value.trim();
-
-  if (!title || !content) {
-    message.textContent = "タイトルと本文を入力してください。";
-    return;
-  }
-
-  let result;
-
-  if (editingId !== null) {
-    result = await db
-      .from("diary")
-      .update({ title, content })
-      .eq("id", editingId)
-      .eq("user_id", currentUser.id);
-  } else {
-    result = await db
-      .from("diary")
-      .insert({
-        title,
-        content,
-        user_id: currentUser.id
-      });
-  }
-
-  if (result.error) {
-    message.textContent = "保存エラー：" + result.error.message;
-    return;
-  }
-
-  document.getElementById("title").value = "";
-  document.getElementById("content").value = "";
-  editingId = null;
-
-  message.textContent = "保存しました。";
-  loadDiary();
-}
-
-function cancelEdit() {
-  editingId = null;
-  document.getElementById("title").value = "";
-  document.getElementById("content").value = "";
-  message.textContent = "編集を取り消しました。";
-}
-
-async function editDiary(entry) {
-  editingId = entry.id;
-  document.getElementById("title").value = entry.title;
-  document.getElementById("content").value = entry.content;
-  document.getElementById("diary-editor").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-async function deleteDiary(id) {
-  if (!currentUser) return;
-  if (!confirm("この記事を削除しますか？")) return;
-
-  const { error } = await db
-    .from("diary")
-    .delete()
-    .eq("id", id)
-    .eq("user_id", currentUser.id);
-
-  if (error) {
-    message.textContent = "削除エラー：" + error.message;
-    return;
-  }
-
-  message.textContent = "削除しました。";
-  loadDiary();
-}
-
-async function loadDiary() {
-  const list = document.getElementById("archive-list");
-
-  const { data, error } = await db
-    .from("diary")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    list.textContent = "記事を読み込めませんでした。";
-    return;
-  }
-
-  list.replaceChildren();
-
-  if (!data || data.length === 0) {
-    list.textContent = "まだ記事はありません。";
-    return;
-  }
-
-  data.forEach(entry => {
-    const article = document.createElement("article");
-    article.className = "entry";
-
-    const title = document.createElement("h3");
-    title.textContent = entry.title;
-
-    const date = document.createElement("div");
-    date.className = "date";
-    date.textContent = new Date(entry.created_at).toLocaleDateString("ja-JP");
-
-    const content = document.createElement("div");
-    content.className = "content";
-    content.textContent = entry.content;
-
-    article.append(title, date, content);
-
-    if (currentUser && entry.user_id === currentUser.id) {
-      const editButton = document.createElement("button");
-      editButton.textContent = "編集";
-      editButton.addEventListener("click", () => editDiary(entry));
-
-      const deleteButton = document.createElement("button");
-      deleteButton.textContent = "削除";
-      deleteButton.addEventListener("click", () => deleteDiary(entry.id));
-
-      article.append(editButton, deleteButton);
-    }
-
-    list.appendChild(article);
-  });
-}
-
-db.auth.onAuthStateChange((_event, session) => {
-  currentUser = session ? session.user : null;
-  updateLoginView();
-  loadDiary();
-});
-
-async function initialize() {
-  await checkLogin();
-  await loadDiary();
-}
-
-initialize();
-</script>
-<section class="work">
-  <h2 class="work-title">劣等</h2>
-
-  世界はすでに音で膨張していた。
+世界はすでに音で膨張していた。
 通りのざわめきも、雨の軌跡も、誰かの笑い声も、すべてが蠢く音楽だった。
 一度死んだはずの自我が、音に寄生する。誰も聴いてはいない。それでも誰かは鍵盤に指を置き、敢えて音を刻む。
 その行為の醜さに抗いながら、胸の奥底で微かに震えるものを貪るように聴く。孤独な音楽家だけが正しいのか。音楽のために生きる者だけが称賛されるのか。
@@ -619,35 +450,194 @@ all prayer is powerless.
 少女の光は変わらずに絶対で或るのだ、その時にやっと解る。やっと解る、やっと解る。やっと解る。
 思い出せなくなる前に、花を刻め
 その意味がやっと解るのだ。
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
 </section>
+
+<section id="archive">
+  <div class="section-label">02 / ARCHIVE</div>
+  <h2 class="section-title">記録</h2>
+  <div id="entries">記録を読み込んでいます。</div>
+</section>
+
+<section id="about">
+  <div class="section-label">03 / ABOUT</div>
+  <h2 class="section-title">この場所について</h2>
+  <p style="line-height:2.5; letter-spacing:.1em;">
+    言葉と音、記憶と残響。<br>
+    ここにあるものは、すべて未完成の記録。
+  </p>
+</section>
+
+<section id="login">
+  <div class="section-label">PRIVATE ACCESS</div>
+  <h2 class="section-title">管理者ログイン</h2>
+
+  <input id="email" type="email" placeholder="メールアドレス">
+  <button onclick="login()">LOGIN WITH EMAIL</button>
+  <button onclick="logout()">LOGOUT</button>
+  <p id="status"></p>
+</section>
+
+<section id="admin" hidden>
+  <div class="section-label">PRIVATE ARCHIVE</div>
+  <h2 class="section-title">記録を書く</h2>
+
+  <input id="diaryTitle" placeholder="題名">
+  <textarea id="diaryContent" placeholder="本文"></textarea>
+  <button onclick="saveDiary()">POST</button>
+  <p id="adminStatus"></p>
+</section>
+
+<footer>
+  VIVID RED — ALL WORDS LEAVE AN ECHO.
+</footer>
+
+<script>
+const SUPABASE_URL =
+  "https://ymcvyqhwppyyuwzvlvju.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_5yrJDdyDODrxSyjnQIfrGA_jqD8EtZH";
+
+const db = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    document.getElementById("status").textContent =
+      "メールアドレスを入力してください。";
+    return;
+  }
+
+  const { error } = await db.auth.signInWithOtp({
+    email,
+    options: {
+      emailRedirectTo: location.origin + location.pathname
+    }
+  });
+
+  document.getElementById("status").textContent =
+    error ? error.message : "ログインリンクを送信しました。";
+}
+
+async function logout() {
+  await db.auth.signOut();
+  location.reload();
+}
+
+async function checkUser() {
+  const { data } = await db.auth.getUser();
+  currentUser = data.user;
+
+  document.getElementById("admin").hidden = !currentUser;
+
+  document.getElementById("status").textContent =
+    currentUser ? "ログイン中" : "ログアウト中";
+}
+
+async function loadDiary() {
+  const { data, error } = await db
+    .from("diary")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  const area = document.getElementById("entries");
+
+  if (error) {
+    area.textContent = "記録を読み込めませんでした。";
+    return;
+  }
+
+  area.replaceChildren();
+
+  data.forEach(entry => {
+    const article = document.createElement("article");
+    article.className = "archive-entry";
+
+    const date = document.createElement("div");
+    date.className = "date";
+    date.textContent = new Date(entry.created_at)
+      .toLocaleDateString("ja-JP");
+
+    const title = document.createElement("h3");
+    title.textContent = entry.title;
+
+    const content = document.createElement("p");
+    content.textContent = entry.content;
+
+    article.append(date, title, content);
+
+    if (currentUser && currentUser.id === entry.user_id) {
+      const del = document.createElement("button");
+      del.textContent = "DELETE";
+      del.onclick = () => deleteDiary(entry.id);
+
+      article.append(del);
+    }
+
+    area.append(article);
+  });
+}
+
+async function saveDiary() {
+  if (!currentUser) return;
+
+  const title = document.getElementById("diaryTitle").value.trim();
+  const content = document.getElementById("diaryContent").value.trim();
+
+  if (!title || !content) {
+    document.getElementById("adminStatus").textContent =
+      "題名と本文を入力してください。";
+    return;
+  }
+
+  const { error } = await db.from("diary").insert({
+    title,
+    content,
+    user_id: currentUser.id
+  });
+
+  document.getElementById("adminStatus").textContent =
+    error ? error.message : "保存しました。";
+
+  if (!error) {
+    document.getElementById("diaryTitle").value = "";
+    document.getElementById("diaryContent").value = "";
+    loadDiary();
+  }
+}
+
+async function deleteDiary(id) {
+  if (!confirm("この記録を削除しますか？")) return;
+
+  const { error } = await db
+    .from("diary")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  loadDiary();
+}
+
+db.auth.onAuthStateChange(() => {
+  checkUser().then(loadDiary);
+});
+
+checkUser().then(loadDiary);
+</script>
+
 </body>
 </html>
-/* 縦書き作品ページ */
-.work {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-family: "Yu Mincho", "Hiragino Mincho ProN",
-               "Noto Serif JP", serif;
-  color: #C5CBC7;
-  font-size: 16px;
-  line-height: 2.4;
-  letter-spacing: 0.12em;
-  height: 75vh;
-  min-height: 500px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 40px 30px;
-  white-space: pre-wrap;
-  margin: 60px auto;
-}
-
-.work-title {
-  font-size: 28px;
-  color: #AAB8AE;
-  letter-spacing: 0.3em;
-  margin-left: 40px;
-}
-
-.work p {
-  margin: 0 0 2em;
-}
