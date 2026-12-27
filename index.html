@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIVID RED</title>
+<title>VIVID RED — ヴィヴィッドレッドの標的にて</title>
+
 <style>
 * {
   box-sizing: border-box;
@@ -11,282 +12,249 @@
 
 body {
   margin: 0;
-  background: #080808;
-  color: #ddd;
-  font-family: "Courier New", monospace;
+  background: #26332e;
+  color: #c5cbc7;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN",
+               "Noto Serif JP", serif;
+  line-height: 2.3;
+  letter-spacing: 0.07em;
 }
 
 header {
-  background: #c90020;
-  padding: 35px 20px;
+  padding: 75px 20px 55px;
   text-align: center;
-  border-bottom: 4px solid #780014;
+  border-bottom: 1px solid #46554c;
 }
 
-header h1 {
-  color: white;
-  font-size: 42px;
-  letter-spacing: 10px;
-  margin: 0;
+.site-title {
+  color: #aab8ae;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  letter-spacing: 0.25em;
+  font-weight: normal;
 }
 
-header p {
-  color: #ffd9df;
+.subtitle {
+  margin-top: 12px;
   font-size: 11px;
-  letter-spacing: 4px;
+  color: #89968e;
+  letter-spacing: 0.2em;
 }
 
 nav {
-  background: #151515;
-  padding: 15px;
   text-align: center;
-  border-bottom: 1px solid #444;
+  padding: 18px 10px;
+  border-bottom: 1px solid #46554c;
 }
 
 nav a {
-  color: #e33;
+  color: #aab8ae;
   text-decoration: none;
-  margin: 0 12px;
-  font-size: 13px;
+  font-size: 11px;
+  margin: 0 15px;
+  letter-spacing: 0.15em;
 }
 
 nav a:hover {
-  color: white;
+  color: #e0e5e1;
 }
 
 main {
-  max-width: 850px;
-  margin: 40px auto;
-  padding: 15px;
-}
-
-.title {
-  color: #ed1737;
-  font-size: 22px;
-  border-bottom: 1px solid #8b1023;
-  padding-bottom: 12px;
-  letter-spacing: 3px;
-}
-
-.intro {
-  line-height: 2.2;
-  font-size: 13px;
-  color: #aaa;
-  margin: 30px 0;
-}
-
-.target {
-  width: 190px;
-  height: 190px;
-  border: 1px solid #e00025;
-  border-radius: 50%;
-  margin: 45px auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 0 30px #800014;
-}
-
-.target div {
-  width: 110px;
-  height: 110px;
-  border: 2px solid #f00;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: red;
-  font-size: 12px;
-}
-
-.target span {
-  position: absolute;
-  color: #f22;
-  font-size: 9px;
-}
-
-.section {
-  background: #111;
-  border: 1px solid #333;
-  padding: 20px;
-  margin: 25px 0;
-}
-
-.section h2 {
-  color: #e21a35;
-  font-size: 16px;
-  border-bottom: 1px solid #49202a;
-  padding-bottom: 10px;
-}
-
-.message {
-  border-bottom: 1px dotted #444;
-  padding: 13px 0;
-  font-size: 12px;
-  line-height: 2;
+  max-width: 720px;
+  margin: 65px auto;
+  padding: 0 25px;
 }
 
 .date {
-  color: #e33;
-  font-size: 10px;
+  color: #89968e;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
 }
 
-input, textarea {
+h2 {
+  color: #b4c0b7;
+  font-size: 19px;
+  font-weight: normal;
+  letter-spacing: 0.15em;
+  margin: 12px 0 35px;
+}
+
+article {
+  font-size: 13px;
+  line-height: 2.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.divider {
   width: 100%;
-  background: #080808;
-  border: 1px solid #72202c;
-  color: white;
-  padding: 12px;
-  margin: 8px 0;
-  font-family: inherit;
+  height: 1px;
+  background: #46554c;
+  margin: 65px 0;
 }
 
-button {
-  background: #c90020;
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-button:hover {
-  background: #ff163b;
+.quote {
+  color: #aab8ae;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2.8;
+  margin: 50px 0;
 }
 
 footer {
   text-align: center;
-  padding: 35px;
-  color: #555;
+  border-top: 1px solid #46554c;
+  padding: 35px 10px;
+  color: #89968e;
   font-size: 10px;
-  border-top: 1px solid #333;
-  letter-spacing: 3px;
+  letter-spacing: 0.2em;
 }
 
-.red {
-  color: #e21a35;
-}
+@media (max-width: 600px) {
+  header {
+    padding: 55px 15px 40px;
+  }
 
+  .site-title {
+    font-size: 27px;
+  }
+
+  nav a {
+    margin: 0 8px;
+    font-size: 10px;
+  }
+
+  main {
+    margin: 45px auto;
+    padding: 0 22px;
+  }
+
+  article {
+    font-size: 12px;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>VIVID RED</h1>
-  <p>THE COLOR OF SILENCE</p>
+  <div class="site-title">VIVID RED</div>
+  <div class="subtitle">ヴィヴィッドレッドの標的にて</div>
 </header>
 
 <nav>
-  <a href="#home">HOME</a>
+  <a href="#top">TOP</a>
+  <a href="#story">STORY</a>
+  <a href="#notes">NOTES</a>
   <a href="#about">ABOUT</a>
-  <a href="#bbs">BBS</a>
-  <a href="#message">MESSAGE</a>
 </nav>
 
-<main>
+<main id="top">
 
-<section id="home">
-  <div class="title">01 / WELCOME</div>
+  <div class="date">ARCHIVE / 001</div>
+  <h2 id="story">世界は音で膨張していた。</h2>
 
-  <div class="intro">
-    <p>ここは、誰にも見つからない場所。</p>
-    <p>誰かの言葉が、誰かの記憶になる。</p>
-    <p>赤い色を覚えていますか。</p>
-    <p class="red">WELCOME TO VIVID RED.</p>
+  <article>
+世界はすでに音で膨張していた。
+通りのざわめきも、雨の軌跡も、誰かの笑い声も、すべてが蠢く音楽だった。
+
+一度死んだはずの自我が、音に寄生する。誰も聴いてはいない。それでも誰かは鍵盤に指を置き、敢えて音を刻む。
+
+その行為の醜さに抗いながら、胸の奥底で微かに震えるものを貪るように聴く。
+
+孤独な音楽家だけが正しいのか。
+音楽のために生きる者だけが称賛されるのか。
+生活の隙間で紡がれる音は、純粋な旋律よりも劣るのか。
+
+だが、真実は生活の息遣いの中にこそ宿る。
+
+失われた声、途絶えた旋律もまた音楽である。
+音楽とは人間そのものの表現であり、音は人生の結晶であり、存在の証明である。
+
+未来は見えない。
+しかし一つだけ確かだ。
+
+「楽しかった」
+
+嗚呼、神は確かにそこにいた。
+嫌いな神も、そこにいた。
+  </article>
+
+  <div class="divider"></div>
+
+  <div class="date">ARCHIVE / 002</div>
+  <h2 id="notes">泡と聲</h2>
+
+  <article>
+少年は言葉を吐き出す。吐くたびに泡となり、聲となる。
+
+少年は笑い、世界も笑う。
+しかしその笑いは彼自身のものではない。
+
+手に残る言葉だけが、彼のものだと信じている。
+
+少女Aが現れ、掌に小さな石のように少年の言葉を拾い上げた。
+
+「これを、音にする。」
+
+言葉はそこにあるのに、胸の奥で震える意味だけが薄れていく。
+
+泡は他者の光を吸収する。
+世界は音と光と欲望に溺れる。
+  </article>
+
+  <div class="quote">
+    From the very beginning,<br>
+    attune your senses.<br><br>
+    with your back to the water,<br>
+    sing what is real.
   </div>
 
-  <div class="target">
-    <div>VIVID<br>RED</div>
-  </div>
-</section>
+  <div class="divider"></div>
 
-<section class="section" id="about">
-  <h2>02 / ABOUT THIS PLACE</h2>
-  <p class="intro">
-    インターネットの片隅にある、小さな記録。<br>
-    名前も顔も知らない誰かの言葉。<br>
-    消えてしまった時間。<br>
-    ここに残されたものは、ほんの一部です。
-  </p>
-</section>
+  <div class="date">ARCHIVE / 003</div>
+  <h2>少女は光だ。</h2>
 
-<section class="section" id="bbs">
-  <h2>03 / MESSAGE BOARD</h2>
+  <article>
+其の少女は、光だ。
+徹底的に世界の律を体現する存在だ。
 
-  <div class="message">
-    <span class="date">NO.001 / UNKNOWN</span><br>
-    赤い色を見ると、昔のことを思い出す。
-  </div>
+自分の声を晒す鏡であり、
+同時に奪い去る人間でもある。
 
-  <div class="message">
-    <span class="date">NO.002 / UNKNOWN</span><br>
-    誰かが見ている気がする。
-  </div>
+この世界で、一番正しい光だ。
+果てしなく憎い程。
 
-  <div class="message">
-    <span class="date">NO.003 / UNKNOWN</span><br>
-    あの頃の音楽をまだ覚えている。
-  </div>
+衝動、律動、焦燥、喧騒、
+誰が拾ってくれる。
 
-  <div class="message">
-    <span class="date">NO.004 / UNKNOWN</span><br>
-    ここにいる人はいますか。
-  </div>
+言葉は言い足りない。
+憂いも解らないだろう。
 
-  <div id="newMessages"></div>
-</section>
+「なぜあなたは、そんなに容易く世界を持つのだろう」
 
-<section class="section" id="message">
-  <h2>04 / LEAVE YOUR WORDS</h2>
+少女は答えない。
+ただ光で、律で、世界の音律を刻み続ける。
 
-  <p class="intro">
-    あなたの言葉を残してください。<br>
-    名前は必要ありません。
-  </p>
+少女は光だ。
+絶対的で、逃れられぬ光だ。
 
-  <textarea id="text" rows="4"
-  placeholder="あなたの言葉を入力してください..."></textarea>
+思い出せなくなる前に、花を刻め。
+  </article>
 
-  <button onclick="postMessage()">POST</button>
-</section>
+  <div class="divider"></div>
+
+  <div class="date">END OF PAGE</div>
 
 </main>
 
-<footer>
-  VIVID RED / END OF TRANSMISSION
-  <br><br>
-  © 2026 VIVID RED
+<footer id="about">
+  VIVID RED<br>
+  <br>
+  ALL TEXTS ARE FICTION.
 </footer>
-
-<script>
-function postMessage() {
-  const text = document.getElementById("text");
-  const area = document.getElementById("newMessages");
-
-  if (text.value.trim() === "") {
-    alert("メッセージを入力してください。");
-    return;
-  }
-
-  const box = document.createElement("div");
-  box.className = "message";
-
-  const date = document.createElement("span");
-  date.className = "date";
-  date.textContent = "NO.NEW / UNKNOWN";
-
-  const content = document.createElement("div");
-  content.textContent = text.value;
-
-  box.appendChild(date);
-  box.appendChild(document.createElement("br"));
-  box.appendChild(content);
-
-  area.prepend(box);
-  text.value = "";
-}
-</script>
 
 </body>
 </html>
