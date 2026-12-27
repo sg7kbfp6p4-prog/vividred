@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIVID RED</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * {
@@ -12,10 +13,11 @@
 
 body {
   margin: 0;
-  padding: 40px 20px;
+  padding: 35px 20px;
   background: #26332E;
   color: #C5CBC7;
-  font-family: "Georgia", "Yu Mincho", serif;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN",
+               "Noto Serif JP", serif;
   line-height: 1.9;
 }
 
@@ -26,19 +28,19 @@ main {
 
 header {
   text-align: center;
-  padding: 55px 10px 35px;
+  margin: 65px 0 55px;
 }
 
 h1 {
   color: #AAB8AE;
-  font-size: 38px;
-  letter-spacing: 7px;
+  font-size: 42px;
+  letter-spacing: 8px;
   font-weight: normal;
 }
 
 .subtitle {
+  letter-spacing: 4px;
   font-size: 13px;
-  letter-spacing: 3px;
 }
 
 hr {
@@ -50,19 +52,18 @@ hr {
 h2 {
   color: #AAB8AE;
   font-size: 17px;
-  letter-spacing: 4px;
   font-weight: normal;
+  letter-spacing: 3px;
 }
 
-input, textarea, button {
-  display: block;
+input, textarea {
   width: 100%;
-  margin: 12px 0;
   padding: 12px;
-  background: #202B26;
+  margin: 8px 0;
+  background: #1E2924;
   color: #C5CBC7;
   border: 1px solid #46554C;
-  font: inherit;
+  font-family: inherit;
 }
 
 textarea {
@@ -71,12 +72,17 @@ textarea {
 }
 
 button {
+  background: #46554C;
+  color: #E0E5E1;
+  border: 0;
+  padding: 10px 22px;
+  margin: 8px 5px 8px 0;
+  font-family: inherit;
   cursor: pointer;
-  letter-spacing: 3px;
 }
 
 button:hover {
-  background: #46554C;
+  background: #607166;
 }
 
 .entry {
@@ -91,14 +97,28 @@ button:hover {
 
 .date {
   font-size: 12px;
-  opacity: 0.7;
+  color: #87958C;
+}
+
+.content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#diary-editor, #logout-button {
+  display: none;
+}
+
+#message {
+  font-size: 13px;
+  color: #AAB8AE;
 }
 
 footer {
+  margin-top: 80px;
   text-align: center;
-  margin-top: 70px;
   font-size: 12px;
-  letter-spacing: 3px;
+  color: #87958C;
 }
 </style>
 </head>
@@ -108,52 +128,47 @@ footer {
 
 <header>
   <h1>VIVID RED</h1>
-  <p class="subtitle">ヴィヴィッドレッドの標的にて</p>
+  <div class="subtitle">ヴィヴィッドレッドの標的にて</div>
 </header>
 
 <hr>
 
-<section id="diary-login">
-  <h2>PRIVATE ARCHIVE / LOGIN</h2>
-
-  <input
-    id="login-email"
-    type="email"
-    placeholder="EMAIL"
-    autocomplete="username"
-  >
-
-  <input
-    id="login-password"
-    type="password"
-    placeholder="PASSWORD"
-    autocomplete="current-password"
-  >
-
-  <button onclick="login()">LOGIN</button>
-  <p id="login-message"></p>
-</section>
-
-<section id="diary-editor" hidden>
-  <hr>
-  <h2>WRITE ENTRY</h2>
-
-  <input id="diary-title" type="text" placeholder="TITLE">
-
-  <textarea id="diary-content"
-    placeholder="WRITE HERE..."></textarea>
-
-  <button onclick="postDiary()">SAVE ENTRY</button>
-  <button onclick="logout()">LOGOUT</button>
-
-  <p id="editor-message"></p>
+<section>
+  <h2>ARCHIVE</h2>
+  <div id="archive-list">読み込み中...</div>
 </section>
 
 <hr>
 
-<section id="public-diary">
-  <h2>ARCHIVE</h2>
-  <div id="archive-list">読み込み中...</div>
+<section>
+  <h2>管理者ログイン</h2>
+
+  <div id="login-area">
+    <input
+      type="email"
+      id="email"
+      placeholder="メールアドレス"
+      autocomplete="email"
+    >
+    <button onclick="login()">ログインリンクを送る</button>
+  </div>
+
+  <p id="message" aria-live="polite"></p>
+
+  <button id="logout-button" onclick="logout()">
+    ログアウト
+  </button>
+</section>
+
+<section id="diary-editor">
+  <hr>
+  <h2>DIARY</h2>
+
+  <input id="title" placeholder="タイトル">
+  <textarea id="content" placeholder="本文"></textarea>
+
+  <button onclick="postDiary()">投稿する</button>
+  <button onclick="cancelEdit()">編集を取り消す</button>
 </section>
 
 <footer>
@@ -162,10 +177,8 @@ footer {
 
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL = "https://ymcvyqhwppyyuwzvlvju.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://ymcvyqhwppyyuwzvlvju.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5yrJDdyDODrxSyjnQIfrGA_jqD8EtZH";
 
 const db = window.supabase.createClient(
@@ -173,108 +186,201 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+let currentUser = null;
+let editingId = null;
+
+const message = document.getElementById("message");
+
 async function login() {
-  const email = document.getElementById("login-email").value;
-  const password = document.getElementById("login-password").value;
-  const message = document.getElementById("login-message");
+  const email = document.getElementById("email").value.trim();
 
-  const { error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = "ログインできませんでした。";
+  if (!email) {
+    message.textContent = "メールアドレスを入力してください。";
     return;
   }
 
-  message.textContent = "ログインしました。";
-  await checkLogin();
+  message.textContent = "ログインリンクを送信しています...";
+
+  const { error } = await db.auth.signInWithOtp({
+    email: email,
+    options: {
+      emailRedirectTo: location.origin + location.pathname
+    }
+  });
+
+  if (error) {
+    message.textContent = "送信エラー：" + error.message;
+    return;
+  }
+
+  message.textContent =
+    "ログインリンクを送信しました。メールを確認してください。";
 }
 
 async function logout() {
   await db.auth.signOut();
-  await checkLogin();
+  currentUser = null;
+  editingId = null;
+  updateLoginView();
+  message.textContent = "ログアウトしました。";
+}
+
+function updateLoginView() {
+  document.getElementById("login-area").style.display =
+    currentUser ? "none" : "block";
+
+  document.getElementById("logout-button").style.display =
+    currentUser ? "inline-block" : "none";
+
+  document.getElementById("diary-editor").style.display =
+    currentUser ? "block" : "none";
 }
 
 async function checkLogin() {
   const { data } = await db.auth.getSession();
-  const loggedIn = !!data.session;
 
-  document.getElementById("diary-editor").hidden = !loggedIn;
-  document.getElementById("diary-login").hidden = loggedIn;
+  currentUser = data.session
+    ? data.session.user
+    : null;
+
+  updateLoginView();
 }
 
 async function postDiary() {
-  const { data } = await db.auth.getUser();
+  if (!currentUser) return;
 
-  if (!data.user) return;
-
-  const title = document.getElementById("diary-title").value.trim();
-  const content = document.getElementById("diary-content").value.trim();
-  const message = document.getElementById("editor-message");
+  const title = document.getElementById("title").value.trim();
+  const content = document.getElementById("content").value.trim();
 
   if (!title || !content) {
-    message.textContent = "TITLEと本文を入力してください。";
+    message.textContent = "タイトルと本文を入力してください。";
     return;
   }
 
-  const { error } = await db.from("diary").insert({
-    title,
-    content,
-    user_id: data.user.id
-  });
+  let result;
 
-  if (error) {
-    message.textContent = "保存できませんでした。";
+  if (editingId !== null) {
+    result = await db
+      .from("diary")
+      .update({ title, content })
+      .eq("id", editingId)
+      .eq("user_id", currentUser.id);
+  } else {
+    result = await db
+      .from("diary")
+      .insert({
+        title,
+        content,
+        user_id: currentUser.id
+      });
+  }
+
+  if (result.error) {
+    message.textContent = "保存エラー：" + result.error.message;
     return;
   }
 
-  document.getElementById("diary-title").value = "";
-  document.getElementById("diary-content").value = "";
+  document.getElementById("title").value = "";
+  document.getElementById("content").value = "";
+  editingId = null;
 
   message.textContent = "保存しました。";
-  await loadDiary();
+  loadDiary();
+}
+
+function cancelEdit() {
+  editingId = null;
+  document.getElementById("title").value = "";
+  document.getElementById("content").value = "";
+  message.textContent = "編集を取り消しました。";
+}
+
+async function editDiary(entry) {
+  editingId = entry.id;
+  document.getElementById("title").value = entry.title;
+  document.getElementById("content").value = entry.content;
+  document.getElementById("diary-editor").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+async function deleteDiary(id) {
+  if (!currentUser) return;
+  if (!confirm("この記事を削除しますか？")) return;
+
+  const { error } = await db
+    .from("diary")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    message.textContent = "削除エラー：" + error.message;
+    return;
+  }
+
+  message.textContent = "削除しました。";
+  loadDiary();
 }
 
 async function loadDiary() {
-  const archive = document.getElementById("archive-list");
+  const list = document.getElementById("archive-list");
 
   const { data, error } = await db
     .from("diary")
-    .select("title, content, created_at")
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    archive.textContent = "記事を読み込めませんでした。";
+    list.textContent = "記事を読み込めませんでした。";
     return;
   }
 
-  archive.innerHTML = "";
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent = "まだ記事はありません。";
+    return;
+  }
 
   data.forEach(entry => {
     const article = document.createElement("article");
     article.className = "entry";
 
-    const heading = document.createElement("h3");
-    heading.textContent = entry.title;
+    const title = document.createElement("h3");
+    title.textContent = entry.title;
 
-    const date = document.createElement("p");
+    const date = document.createElement("div");
     date.className = "date";
     date.textContent = new Date(entry.created_at).toLocaleDateString("ja-JP");
 
-    const content = document.createElement("p");
-    content.style.whiteSpace = "pre-wrap";
+    const content = document.createElement("div");
+    content.className = "content";
     content.textContent = entry.content;
 
-    article.append(heading, date, content);
-    archive.appendChild(article);
-  });
+    article.append(title, date, content);
 
-  if (data.length === 0) {
-    archive.textContent = "まだ記事はありません。";
-  }
+    if (currentUser && entry.user_id === currentUser.id) {
+      const editButton = document.createElement("button");
+      editButton.textContent = "編集";
+      editButton.addEventListener("click", () => editDiary(entry));
+
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "削除";
+      deleteButton.addEventListener("click", () => deleteDiary(entry.id));
+
+      article.append(editButton, deleteButton);
+    }
+
+    list.appendChild(article);
+  });
 }
+
+db.auth.onAuthStateChange((_event, session) => {
+  currentUser = session ? session.user : null;
+  updateLoginView();
+  loadDiary();
+});
 
 async function initialize() {
   await checkLogin();
